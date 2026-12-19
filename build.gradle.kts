@@ -12,7 +12,7 @@ plugins {
 }
 
 group = "ru.citeck.idea"
-version = "3.5.0"
+version = "3.6.0"
 
 kotlin {
     jvmToolchain(17)
