@@ -4,9 +4,11 @@ import com.intellij.json.psi.JsonObject
 import com.intellij.json.psi.JsonProperty
 import com.intellij.json.psi.JsonStringLiteral
 import com.intellij.json.psi.JsonValue
+import com.intellij.lang.Language
 import com.intellij.lang.injection.MultiHostInjector
 import com.intellij.lang.injection.MultiHostRegistrar
-import com.intellij.lang.javascript.JavascriptLanguage
+import com.intellij.openapi.fileTypes.FileTypeManager
+import com.intellij.openapi.fileTypes.LanguageFileType
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiLanguageInjectionHost
@@ -31,17 +33,22 @@ class CiteckFormLanguageInjector : MultiHostInjector {
             return
         }
 
+        val language = Language.findLanguageByID("JavaScript")
+            ?: (FileTypeManager.getInstance().getFileTypeByExtension("js") as? LanguageFileType)
+                ?.language?.takeIf { it.id == "JavaScript" }
+            ?: return
+
         CiteckFormLanguageInjection
             .EP_NAME
             .extensionsIfPointIsRegistered
             .asSequence()
             .filter { p -> "*" == p.componentType || p.componentType == componentType }
             .mapNotNull { getJsonValueLiteralByPath(context, it.path) }
-            .forEach { literal: JsonStringLiteral -> inject(registrar, literal) }
+            .forEach { literal: JsonStringLiteral -> inject(registrar, literal, language) }
     }
 
-    private fun inject(registrar: MultiHostRegistrar, literal: JsonStringLiteral) {
-        registrar.startInjecting(JavascriptLanguage)
+    private fun inject(registrar: MultiHostRegistrar, literal: JsonStringLiteral, language: Language) {
+        registrar.startInjecting(language)
         registrar.addPlace(null, null, literal as PsiLanguageInjectionHost, TextRange(1, literal.getTextLength() - 1))
         registrar.doneInjecting()
     }

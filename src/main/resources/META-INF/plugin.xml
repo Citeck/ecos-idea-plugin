@@ -11,6 +11,7 @@
          on how to target different products -->
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.java</depends>
+    <depends>com.intellij.modules.json</depends>
     <depends>org.jetbrains.plugins.yaml</depends>
     <depends>org.jetbrains.kotlin</depends>
 
@@ -27,6 +28,8 @@
 
         <psi.referenceContributor implementation="ru.citeck.idea.references.CiteckReferenceProvider$Contributor"
                                   language=""/>
+
+        <multiHostInjector implementation="ru.citeck.idea.languageInjections.CiteckFormLanguageInjector"/>
 
         <completion.contributor implementationClass="ru.citeck.idea.completion.CiteckJsonYamlCompletionContributor" language="JSON"/>
         <completion.contributor implementationClass="ru.citeck.idea.completion.CiteckJsonYamlCompletionContributor" language="yaml"/>
@@ -85,6 +88,20 @@
         <psiElementValueResolver implementation="ru.citeck.idea.references.resolvers.YAMLScalarValueResolver"/>
         <psiElementValueResolver implementation="ru.citeck.idea.references.resolvers.XmlAttributeValueValueResolver"/>
         <psiElementValueResolver implementation="ru.citeck.idea.references.resolvers.XmlTagValueResolver"/>
+
+        <citeckFormLanguageInjection componentType="*" path="calculateValue"/>
+        <citeckFormLanguageInjection componentType="*" path="customDefaultValue"/>
+        <citeckFormLanguageInjection componentType="*" path="customConditional"/>
+        <citeckFormLanguageInjection componentType="*" path="validate/custom"/>
+        <citeckFormLanguageInjection componentType="*" path="javascript"/>
+        <citeckFormLanguageInjection componentType="asyncData" path="executionCondition"/>
+        <citeckFormLanguageInjection componentType="asyncData" path="source/ajax/data"/>
+        <citeckFormLanguageInjection componentType="asyncData" path="source/ajax/mapping"/>
+        <citeckFormLanguageInjection componentType="ecosSelect" path="dataPreProcessingCode"/>
+        <citeckFormLanguageInjection componentType="ecosSelect" path="data/custom"/>
+        <citeckFormLanguageInjection componentType="button" path="custom"/>
+        <citeckFormLanguageInjection componentType="tableForm" path="displayElementsJS"/>
+        <citeckFormLanguageInjection componentType="selectJournal" path="customPredicateJs"/>
 
     </extensions>
 

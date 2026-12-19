@@ -33,7 +33,7 @@ repositories {
 
         repositories.ivy {
             this.name = "JetBrains IDE Installers"
-            this.url = URI("https://download-cf.jetbrains.com")
+            this.url = URI("https://download.jetbrains.com")
             patternLayout {
                 listOf(
                     "[organization]/[module]-[revision](-[classifier]).[ext]",
@@ -71,6 +71,7 @@ dependencies {
 
         bundledPlugins(
             "com.intellij.java",
+            "com.intellij.modules.json",
             "JavaScript",
             "org.jetbrains.plugins.yaml",
             "org.jetbrains.idea.maven",
@@ -117,7 +118,7 @@ tasks {
     }
 
     patchPluginXml {
-        sinceBuild.set("231.9423.9")
+        sinceBuild.set("243")
         untilBuild.set(provider { null })
     }
 
